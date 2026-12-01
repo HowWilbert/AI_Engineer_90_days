@@ -75,6 +75,6 @@ while True:
     response = client.chat.completions.create(model=model , messages = messages,reasoning_effort= reasoning_effort)
     
     # Context Window Live = Append the output of the LLM into the same list so every new output knows the context of the previous conversation 
-    messages.append({"role":response.choices[0].message.role,"content":response.choices[0].message.content})
+    messages.append({"role":"assistant","content":response.choices[0].message.content})
     print(response.choices[0].message.content)
 
